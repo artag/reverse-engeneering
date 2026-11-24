@@ -209,6 +209,10 @@
   - 28. Hardware breakpoints and memory patching
     - Переход на base address исследуемой программы (module)
   - 29. Memory Patching (еще один пример)
+  - 30-31. xAnalyzer
+    - Основные возможности
+    - Как установить и использовать
+    - Чистка кэша в xdbg
 
 - [challenges (crackme's)](challenges/description.md)
 

@@ -906,3 +906,52 @@ je 0x004038A7
 - [CrackMe9-edit.zip](src/CrackMe9-edit.zip). Измененный серийник
 
 - [CrackMe9-edit-serial-key.txt](src/CrackMe9-edit-serial-key.txt). Измененный серийник "serial-key"
+
+## 30-31. xAnalyzer
+
+[Исходный код: https://github.com/ThunderCls/xAnalyzer](https://github.com/ThunderCls/xAnalyzer)
+
+xAnalyzer - это плагин для отладчика x64dbg (x86/x64) под Windows, предназначенный для статического
+анализа кода и определения вызовов API-функций при реверс-инжиниринге.
+
+### Основные возможности
+
+- База API: около 13 000 описаний функций почти для 200 DLL (аргументы, типы данных,
+стандартные и обобщённые функции).
+
+- Анализ кода: автоматическое выявление циклов, а также автоматический, расширенный анализ и анализ неопределённых функций.
+
+- Настройка и управление: поддержка пользовательских файлов определений (.api и .h.api), команды анализа и очистки по выделению, функции или модулю.
+
+### Как установить и использовать
+
+1. Скачиваем 3 файла:
+
+- apis_def.zip
+- xAnalyzer.dp32
+- xAnalyzer.dp64
+
+2. Распаковываем и копируем их в директории плагинов в x32dbg/x64dbg
+
+- В директорию `xdbg\release\x32\plugins`: файл `xAnalyzer.dp32` и распаковать в директорию `apis_def`
+- В директорию `xdbg\release\x64\plugins`: файл `xAnalyzer.dp64` и распаковать в директорию `apis_def`
+
+3. В xdbg
+
+Меню `Plugins->xAnalyzer`. Включить
+
+- Automatic Analysis
+- Analyze Undefined Functions
+- Function Smart Tracking
+- Clear Previous Data -> Auto Comments
+- Clear Previous Data -> Auto Labels
+
+При включенном `Automatic Analysis` xdbg может падать, если файл слишком большой.
+Зато статический анализ запускается автоматически.
+
+Для ручного запуска анализа выделить область, `ПКМ -> xAnalyzer -> Analyze Selection`
+
+### Чистка кэша в xdbg
+
+Если анализ кода не запускается автоматом, то стоит почистить кэш в x32dbg/x64dbg в директориях
+`release\x32\db` или `release\x64\db` при не работающем дебаггере.
