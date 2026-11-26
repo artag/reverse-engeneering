@@ -907,7 +907,7 @@ je 0x004038A7
 
 - [CrackMe9-edit-serial-key.txt](src/CrackMe9-edit-serial-key.txt). Измененный серийник "serial-key"
 
-## 30-31. xAnalyzer
+## 30. xAnalyzer
 
 [Исходный код: https://github.com/ThunderCls/xAnalyzer](https://github.com/ThunderCls/xAnalyzer)
 
@@ -955,3 +955,41 @@ xAnalyzer - это плагин для отладчика x64dbg (x86/x64) по�
 
 Если анализ кода не запускается автоматом, то стоит почистить кэш в x32dbg/x64dbg в директориях
 `release\x32\db` или `release\x64\db` при не работающем дебаггере.
+
+## 31. Serial Phishing (при помощи xAnalyzer)
+
+Для демонстрации используется файл:
+[`reverseMe2-by-Lena.zip`](../challenges/reverseMe2-by-Lena.zip)
+
+[Описание](../challenges/description.md)
+
+В видео Automatic Analysis отключено.
+
+### Примерная последовательность действий
+
+Загружаем файл в xdbg и сразу прыгаем к EntryPoint.
+
+Выделяем фрагмент кода от EntryPoint до вызова закрытия MessageBox,
+делаем `ПКМ -> xAnalyzer -> Analyze Selection`.
+
+Проверка наличия файла и его чтение:
+
+![01_read_key_file.jpg](31-serial-phishing/01_read_key_file.jpg)
+
+Посимвольная проверка прочитанного содержимого файла:
+
+![02_check_key_loop.jpg](31-serial-phishing/02_check_key_loop.jpg)
+
+После исследования с привлечением xAnalyzer выясняем что:
+
+1. Рядом с исследуемым файлом `ReverseMe2-by-Lena.exe` должен лежать файл `Keyfile.dat`
+
+2. Размер файла `Keyfile.dat` должен быть 16 байт
+
+3. В строке файла `Keyfile.dat` должно быть 8 букв `G`. Неважно в какой последовательности.
+Пример валидных ключей:
+
+```text
+GGGGGGGG12345678
+0G1G2G3G4G5G6G7G
+```
